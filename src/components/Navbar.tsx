@@ -1,8 +1,9 @@
-import { IconPhone } from '@tabler/icons-react';
+import { IconPhone, IconMenu2, IconX } from '@tabler/icons-react';
 import { useState, useEffect } from 'react';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -12,9 +13,12 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 shadow-md backdrop-blur-sm' : 'bg-white'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isMenuOpen ? 'bg-white/95 shadow-md backdrop-blur-sm' : 'bg-white'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,10 +28,10 @@ const Navbar = () => {
             <img
               src="/logo.jpeg"
               alt="Tree Trimming Team Dubai Logo"
-              className="h-12 w-12 sm:h-14 sm:w-14 object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
+              className="h-10 w-10 sm:h-14 sm:w-14 object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
             />
-            <h1 className="text-lg sm:text-xl md:text-2xl font-bold leading-tight" style={{ color: 'var(--color-primary-green)' }}>
-              Tree Trimming <br className="hidden sm:block md:hidden" /> Team Dubai
+            <h1 className="text-base sm:text-xl md:text-2xl font-bold leading-tight" style={{ color: 'var(--color-primary-green)' }}>
+              Tree Trimming Team
             </h1>
           </div>
 
@@ -50,18 +54,58 @@ const Navbar = () => {
             </a>
           </div>
 
-          {/* CTA Button */}
-          <div className="flex items-center">
+          {/* CTA Button & Mobile Toggle */}
+          <div className="flex items-center gap-4">
             <a
               href="tel:0528516400"
-              className="flex items-center gap-2 px-4 sm:px-6 py-3 text-sm sm:text-base font-semibold text-white rounded-lg transition-all duration-300 hover:opacity-90 hover:scale-105"
+              className="hidden sm:flex items-center gap-2 px-4 sm:px-6 py-3 text-sm sm:text-base font-semibold text-white rounded-lg transition-all duration-300 hover:opacity-90 hover:scale-105"
               style={{ backgroundColor: 'var(--color-primary-green)' }}
             >
               <IconPhone size={20} />
-              <span className="hidden sm:inline">Call Now: 0528516400</span>
-              <span className="sm:hidden">Call Now</span>
+              <span>Call Now</span>
             </a>
+
+            <button
+              className="md:hidden p-2 text-gray-600 hover:text-(--color-primary-green) transition-colors"
+              onClick={toggleMenu}
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <IconX size={28} /> : <IconMenu2 size={28} />}
+            </button>
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <div
+        className={`md:hidden absolute top-20 left-0 w-full bg-white shadow-lg transition-all duration-300 ease-in-out border-t border-gray-100 ${isMenuOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-4'
+          }`}
+      >
+        <div className="flex flex-col px-4 py-6 space-y-4">
+          <a onClick={closeMenu} href="#home" className="text-lg font-medium text-gray-800 hover:text-(--color-primary-green) transition-colors py-2 border-b border-gray-100">
+            Home
+          </a>
+          <a onClick={closeMenu} href="#services" className="text-lg font-medium text-gray-800 hover:text-(--color-primary-green) transition-colors py-2 border-b border-gray-100">
+            Services
+          </a>
+          <a onClick={closeMenu} href="#portfolio" className="text-lg font-medium text-gray-800 hover:text-(--color-primary-green) transition-colors py-2 border-b border-gray-100">
+            Portfolio
+          </a>
+          <a onClick={closeMenu} href="#about" className="text-lg font-medium text-gray-800 hover:text-(--color-primary-green) transition-colors py-2 border-b border-gray-100">
+            About Us
+          </a>
+          <a onClick={closeMenu} href="#contact" className="text-lg font-medium text-gray-800 hover:text-(--color-primary-green) transition-colors py-2 border-b border-gray-100">
+            Contact
+          </a>
+          <a
+            onClick={closeMenu}
+            href="tel:0528516400"
+            className="flex items-center justify-center gap-2 px-6 py-3 mt-4 text-base font-semibold text-white rounded-lg transition-all hover:opacity-90 active:scale-95"
+            style={{ backgroundColor: 'var(--color-primary-green)' }}
+          >
+            <IconPhone size={20} />
+            <span>Call Now: 0528516400</span>
+          </a>
         </div>
       </div>
     </nav>

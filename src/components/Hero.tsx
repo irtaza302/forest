@@ -4,7 +4,7 @@ const Hero = () => {
       id="home"
       className="relative h-screen min-h-[600px] flex items-center justify-center bg-cover bg-center"
       style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.pexels.com/photos/9119628/pexels-photo-9119628.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/hero-bg.png')`,
       }}
     >
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -22,14 +22,14 @@ const Hero = () => {
           Get a Free Quote
         </a>
       </div>
-      
+
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
         <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
           <div className="w-1.5 h-3 bg-white rounded-full mt-2"></div>
         </div>
       </div>
-    </section>
+    </section >
   );
 };
 
