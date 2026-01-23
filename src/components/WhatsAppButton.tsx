@@ -15,10 +15,10 @@ const WhatsAppButton = () => {
       aria-label="Chat with us on WhatsApp"
     >
       <IconBrandWhatsapp size={32} color="white" strokeWidth={2} />
-      
+
       {/* Pulse animation */}
-      <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ backgroundColor: '#25D366' }}></span>
-      
+      <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ backgroundColor: '#25D366', animationDuration: '3s' }}></span>
+
       {/* Tooltip */}
       <span className="absolute right-full mr-3 px-3 py-2 text-sm font-medium text-white rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap" style={{ backgroundColor: 'var(--color-dark-gray)' }}>
         Chat with us on WhatsApp

@@ -26,7 +26,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <img
-              src="/logo.jpeg"
+              src="/newbg.png"
               alt="Tree Trimming Team Dubai Logo"
               className="h-10 w-10 sm:h-14 sm:w-14 object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
             />

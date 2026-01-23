@@ -6,6 +6,7 @@ import PortfolioSection from './components/PortfolioSection';
 import AboutTeamSection from './components/AboutTeamSection';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import PhoneButton from './components/PhoneButton';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
       <AboutTeamSection />
       <Footer />
       <WhatsAppButton />
+      <PhoneButton />
     </div>
   );
 }

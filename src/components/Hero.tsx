@@ -8,11 +8,15 @@ const Hero = () => {
       }}
     >
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
-          #1 Tree Trimming & Pruning Experts in Dubai
+          #1 Tree Trimming, landscaping & Pruning Experts in Dubai
         </h1>
+        <p className="text-secondary-green font-semibold tracking-widest uppercase mb-4 text-sm sm:text-base drop-shadow-sm" style={{ color: 'var(--color-light-green)' }}>
+          Transforming Outdoor Spaces into Living Beauty
+        </p>
         <p className="text-lg sm:text-xl lg:text-2xl text-white mb-8 drop-shadow-md max-w-3xl mx-auto">
-          Your go-to solution for all tree care, removal, and landscaping needs
+          We provide professional tree trimming, pruning, tree cutting, landscaping, gardening, lawn mowing, and lawn care services—delivering safe, reliable, and beautiful outdoor spaces for homes and businesses.
         </p>
         <a
           href="#contact"

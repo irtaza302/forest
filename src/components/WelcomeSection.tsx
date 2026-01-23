@@ -10,14 +10,14 @@ const WelcomeSection = () => {
             </h2>
             <div className="w-20 h-1 rounded" style={{ backgroundColor: 'var(--color-primary-green)' }}></div>
             <p className="text-lg leading-relaxed" style={{ color: 'var(--color-medium-gray)' }}>
-              At Tree Trimming Team Dubai, we are your trusted experts in comprehensive tree care and landscaping solutions. 
-              Our skilled professionals specialize in precision pruning, tree trimming, and complete tree maintenance services 
+              At Tree Trimming Team Dubai, we are your trusted experts in comprehensive tree care and landscaping solutions.
+              Our skilled professionals specialize in precision pruning, tree trimming, and complete tree maintenance services
               designed to enhance the health and beauty of your outdoor spaces.
             </p>
             <p className="text-lg leading-relaxed" style={{ color: 'var(--color-medium-gray)' }}>
-              We offer a full range of services including plant removal, fertilizing, pesticide control, palm pollination, 
-              shaving, shaping, and waste disposal. Our expertise covers all tree varieties including Date Palm, California Palm, 
-              Damas, Eucalyptus, and more. Whether you need routine maintenance or emergency tree services, we deliver excellence 
+              We offer a full range of services including plant removal, fertilizing, pesticide control, palm pollination,
+              shaving, shaping, and waste disposal. Our expertise covers all tree varieties including Date Palm, California Palm,
+              Damas, Eucalyptus, and more. Whether you need routine maintenance or emergency tree services, we deliver excellence
               with every project.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
