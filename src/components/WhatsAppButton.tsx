@@ -5,13 +5,39 @@ const WhatsAppButton = () => {
   const message = encodeURIComponent('Hello! I would like to inquire about your tree trimming services.');
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLAnchorElement>) => {
+    e.stopPropagation();
+    e.currentTarget.style.transform = 'scale(0.95)';
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLAnchorElement>) => {
+    e.stopPropagation();
+    e.currentTarget.style.transform = '';
+    // Trigger click after touch
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <a
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 hover:shadow-3xl group"
-      style={{ backgroundColor: '#25D366' }}
+      onClick={handleClick}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 touch-manipulation group"
+      style={{ 
+        backgroundColor: '#25D366',
+        touchAction: 'manipulation',
+        WebkitTapHighlightColor: 'transparent',
+        userSelect: 'none',
+        WebkitUserSelect: 'none'
+      }}
       aria-label="Chat with us on WhatsApp"
     >
       <IconBrandWhatsapp size={32} color="white" strokeWidth={2} />

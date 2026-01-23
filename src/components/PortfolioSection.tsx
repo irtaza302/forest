@@ -8,7 +8,7 @@ interface PortfolioItem {
 }
 
 const PortfolioSection = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: 'start' });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
   const [activeIndex, setActiveIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
@@ -62,6 +62,22 @@ const PortfolioSection = () => {
     }
   }, [emblaApi]);
 
+  // Auto-play carousel every 4 seconds
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const autoplay = () => {
+      const currentIndex = emblaApi.selectedScrollSnap();
+      const nextIndex = (currentIndex + 1) % scrollSnaps.length;
+      if (scrollSnaps.length > 0) {
+        emblaApi.scrollTo(nextIndex);
+      }
+    };
+
+    const interval = setInterval(autoplay, 4000);
+    return () => clearInterval(interval);
+  }, [emblaApi, scrollSnaps.length]);
+
   return (
     <section id="portfolio" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,8 +91,8 @@ const PortfolioSection = () => {
         </div>
 
         {/* Carousel */}
-        <div className="overflow-hidden mb-8" ref={emblaRef}>
-          <div className="flex gap-8">
+        <div className="overflow-hidden mb-8 -mx-4 sm:-mx-6 lg:-mx-8" ref={emblaRef}>
+          <div className="flex gap-8 pl-4 sm:pl-6 lg:pl-8 pr-4 sm:pr-6 lg:pr-8">
             {portfolioItems.map((item, index) => (
               <div key={index} className="flex-[0_0_100%] min-w-0 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
                 <div className="relative group overflow-hidden rounded-xl shadow-lg">

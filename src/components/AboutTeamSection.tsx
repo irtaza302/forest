@@ -1,5 +1,5 @@
 import { IconStarFilled } from '@tabler/icons-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface StatBadgeProps {
   value: string;
@@ -60,6 +60,15 @@ const AboutTeamSection = () => {
       role: 'Manager, Commercial Property',
     },
   ];
+
+  // Auto-change testimonials every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
 
   return (
     <section id="about" className="py-16 lg:py-24" style={{ backgroundColor: 'var(--color-light-gray)' }}>
