@@ -8,7 +8,13 @@ interface PortfolioItem {
 }
 
 const PortfolioSection = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+    loop: true, 
+    align: 'center',
+    containScroll: 'trimSnaps',
+    skipSnaps: false,
+    dragFree: false
+  });
   const [activeIndex, setActiveIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
@@ -90,26 +96,39 @@ const PortfolioSection = () => {
           </p>
         </div>
 
-        {/* Carousel */}
-        <div className="overflow-hidden mb-8 -mx-4 sm:-mx-6 lg:-mx-8" ref={emblaRef}>
-          <div className="flex gap-8 pl-4 sm:pl-6 lg:pl-8 pr-4 sm:pr-6 lg:pr-8">
-            {portfolioItems.map((item, index) => (
-              <div key={index} className="flex-[0_0_100%] min-w-0 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
-                <div className="relative group overflow-hidden rounded-xl shadow-lg">
-                  <img
-                    src={item.image}
-                    alt={`${item.caption} - ${item.attribution}`}
-                    className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <h3 className="text-lg font-bold mb-2" style={{ color: 'white' }}>{item.caption}</h3>
-                      <p className="text-sm opacity-90" style={{ color: 'white' }}>{item.attribution}</p>
+        {/* Carousel Wrapper */}
+        <div className="mb-8 -mx-4 sm:-mx-6 lg:-mx-8">
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex">
+              {portfolioItems.map((item, index) => {
+                const isFirst = index === 0;
+                const isLast = index === portfolioItems.length - 1;
+                return (
+                  <div 
+                    key={index} 
+                    className={`flex-[0_0_100%] sm:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0 ${
+                      isFirst ? 'pl-4 sm:pl-6 lg:pl-8 pr-2 sm:pr-3 lg:pr-4' : 
+                      isLast ? 'pl-2 sm:pl-3 lg:pl-4 pr-4 sm:pr-6 lg:pr-8' : 
+                      'px-2 sm:px-3 lg:px-4'
+                    }`}
+                  >
+                    <div className="relative group overflow-hidden rounded-xl shadow-lg h-full">
+                      <img
+                        src={item.image}
+                        alt={`${item.caption} - ${item.attribution}`}
+                        className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="absolute bottom-0 left-0 right-0 p-6">
+                          <h3 className="text-lg font-bold mb-2" style={{ color: 'white' }}>{item.caption}</h3>
+                          <p className="text-sm opacity-90" style={{ color: 'white' }}>{item.attribution}</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                );
+              })}
+            </div>
           </div>
         </div>
 
