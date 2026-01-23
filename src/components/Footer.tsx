@@ -10,9 +10,16 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <div>
-            <h3 className="text-2xl font-bold mb-4" style={{ color: 'var(--color-light-green)' }}>
-              Tree Trimming Team Dubai
-            </h3>
+            <div className="flex items-center gap-3 mb-4">
+              <img
+                src="/logo.jpeg"
+                alt="Tree Trimming Team Dubai"
+                className="h-12 w-12 object-contain rounded-lg shadow-lg"
+              />
+              <h3 className="text-2xl font-bold" style={{ color: 'var(--color-light-green)' }}>
+                Tree Trimming <br /> Team Dubai
+              </h3>
+            </div>
             <p className="text-sm mb-4 text-gray-300">
               Your trusted partner for professional tree care and landscaping services in Dubai, UAE.
             </p>
@@ -77,21 +84,21 @@ const Footer = () => {
               Get In Touch
             </h4>
             <div className="space-y-4">
-              <a 
-                href="tel:0528516400" 
+              <a
+                href="tel:0528516400"
                 className="flex items-center gap-3 text-gray-300 hover:text-(--color-light-green) transition-colors"
               >
                 <IconPhone size={20} />
                 <span>0528516400</span>
               </a>
-              <a 
-                href="mailto:info@treetrimming.ae" 
+              <a
+                href="mailto:info@treetrimming.ae"
                 className="flex items-center gap-3 text-gray-300 hover:text-(--color-light-green) transition-colors"
               >
                 <IconMail size={20} />
                 <span>info@treetrimming.ae</span>
               </a>
-              
+
               {/* Social Media */}
               <div className="pt-4">
                 <p className="text-sm mb-3">Follow Us:</p>
