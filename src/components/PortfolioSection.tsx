@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 
 interface PortfolioItem {
@@ -8,75 +8,59 @@ interface PortfolioItem {
 }
 
 const PortfolioSection = () => {
-  const [emblaRef] = useEmblaCarousel({ loop: true, align: 'start' });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: 'start' });
   const [activeIndex, setActiveIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
   const portfolioItems: PortfolioItem[] = [
     {
-      image: 'https://images.unsplash.com/photo-1583938716034-8f2c5c4da74a?crop=entropy&cs=srgb&fm=jpg&w=800',
-      caption: 'Beautifully Shaped Palms in Arabian Ranches',
-      attribution: 'Louie Nicolo Nimor on Unsplash',
+      image: '/1.jpeg',
+      caption: 'Professional Lawn Care & Design',
+      attribution: 'Dubai Residential Garden',
     },
     {
-      image: 'https://images.pexels.com/photos/13547109/pexels-photo-13547109.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Vibrant Palm Trees - Professional Trimming',
-      attribution: 'Murat Halıcı on Pexels',
+      image: '/2.jpeg',
+      caption: 'Expert Palm Tree Trimming',
+      attribution: 'Luxury Villa Maintenance',
     },
     {
-      image: 'https://images.pexels.com/photos/8092394/pexels-photo-8092394.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Elegant Villa with Manicured Lawn',
-      attribution: 'Max Vakhtbovych on Pexels',
+      image: '/3.jpeg',
+      caption: 'Irrigation System Installation',
+      attribution: 'Premium Landscape Project',
     },
     {
-      image: 'https://images.pexels.com/photos/10647324/pexels-photo-10647324.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Luxury Dubai Villa with Perfect Landscaping',
-      attribution: 'Abid Ali on Pexels',
+      image: '/4.jpeg',
+      caption: 'Complete Garden Makeover',
+      attribution: 'Manicured Outdoor Space',
     },
     {
-      image: 'https://images.pexels.com/photos/27706929/pexels-photo-27706929.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Close-up Palm Tree Maintenance',
-      attribution: 'Hakan Kayahan on Pexels',
-    },
-    {
-      image: 'https://images.pexels.com/photos/9029162/pexels-photo-9029162.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Professional Lawn Care Service in Action',
-      attribution: 'Makrufin Muhammad on Pexels',
-    },
-    {
-      image: 'https://images.pexels.com/photos/8143675/pexels-photo-8143675.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Spacious Mansion with Pristine Pool & Garden',
-      attribution: 'Max Vakhtbovych on Pexels',
-    },
-    {
-      image: 'https://images.pexels.com/photos/14036437/pexels-photo-14036437.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Elegant Resort Garden with Water Features',
-      attribution: 'Quang Nguyen Vinh on Pexels',
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1552589252-70f32f048b36?crop=entropy&cs=srgb&fm=jpg&w=800',
-      caption: 'Green Leaf Palm Trees Near Buildings',
-      attribution: 'Vangelis Kovu on Unsplash',
-    },
-    {
-      image: 'https://images.pexels.com/photos/7174105/pexels-photo-7174105.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Beautiful Luxury Villa Surrounded by Garden',
-      attribution: 'Max Vakhtbovych on Pexels',
-    },
-    {
-      image: 'https://images.pexels.com/photos/12124892/pexels-photo-12124892.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Windmill Palm Tree Against Blue Sky',
-      attribution: 'Vladimir Srajber on Pexels',
-    },
-    {
-      image: 'https://images.pexels.com/photos/34168066/pexels-photo-34168066.jpeg?auto=compress&cs=tinysrgb&w=800',
-      caption: 'Lush Date Palm Tree in Garden',
-      attribution: 'Shariar Tawsif on Pexels',
+      image: '/5.jpeg',
+      caption: 'Hardscape & Softscape Specialist',
+      attribution: 'Modern Villa Garden',
     },
   ];
 
-  const handleDotClick = (index: number) => {
-    setActiveIndex(index);
+  const onSelect = (api: any) => {
+    setActiveIndex(api.selectedScrollSnap());
   };
+
+  const handleDotClick = (index: number) => {
+    if (emblaApi) {
+      emblaApi.scrollTo(index);
+    }
+  };
+
+  useEffect(() => {
+    if (emblaApi) {
+      setScrollSnaps(emblaApi.scrollSnapList());
+      const selectHandler = () => onSelect(emblaApi);
+      emblaApi.on('select', selectHandler);
+      emblaApi.on('reInit', () => setScrollSnaps(emblaApi.scrollSnapList()));
+      return () => {
+        emblaApi.off('select', selectHandler);
+      };
+    }
+  }, [emblaApi]);
 
   return (
     <section id="portfolio" className="py-16 lg:py-24 bg-white">
@@ -92,7 +76,7 @@ const PortfolioSection = () => {
 
         {/* Carousel */}
         <div className="overflow-hidden mb-8" ref={emblaRef}>
-          <div className="flex gap-6">
+          <div className="flex gap-8">
             {portfolioItems.map((item, index) => (
               <div key={index} className="flex-[0_0_100%] min-w-0 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
                 <div className="relative group overflow-hidden rounded-xl shadow-lg">
@@ -102,9 +86,9 @@ const PortfolioSection = () => {
                     className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                      <h3 className="text-lg font-bold mb-2">{item.caption}</h3>
-                      <p className="text-sm opacity-80">{item.attribution}</p>
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-lg font-bold mb-2" style={{ color: 'white' }}>{item.caption}</h3>
+                      <p className="text-sm opacity-90" style={{ color: 'white' }}>{item.attribution}</p>
                     </div>
                   </div>
                 </div>
@@ -115,15 +99,14 @@ const PortfolioSection = () => {
 
         {/* Dots Navigation */}
         <div className="flex justify-center gap-2 mb-12">
-          {portfolioItems.map((_, index) => (
+          {scrollSnaps.map((_, index) => (
             <button
               key={index}
               onClick={() => handleDotClick(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === activeIndex ? 'w-8' : ''
-              }`}
-              style={{ 
-                backgroundColor: index === activeIndex ? 'var(--color-primary-green)' : 'var(--color-light-green)' 
+              className={`w-3 h-3 rounded-full transition-all duration-300 cursor-pointer ${index === activeIndex ? 'w-8' : ''
+                }`}
+              style={{
+                backgroundColor: index === activeIndex ? 'var(--color-primary-green)' : 'var(--color-light-green)'
               }}
               aria-label={`Go to slide ${index + 1}`}
             />
