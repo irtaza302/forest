@@ -20,7 +20,7 @@ const Footer = () => {
                 Tree Trimming <br /> Team Dubai
               </h3>
             </div>
-            <p className="text-sm mb-4 text-gray-300">
+            <p className="text-sm mb-4 text-gray-300 text-justify">
               Your trusted partner for professional tree care and landscaping services in Dubai, UAE.
             </p>
             <div className="space-y-2 text-sm text-gray-300">

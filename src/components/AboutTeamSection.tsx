@@ -34,7 +34,7 @@ const Testimonial = ({ quote, author, role }: TestimonialProps) => {
           <IconStarFilled key={i} size={20} style={{ color: '#FFA500' }} />
         ))}
       </div>
-      <p className="text-lg mb-6 leading-relaxed italic" style={{ color: 'var(--color-dark-gray)' }}>
+      <p className="text-lg mb-6 leading-relaxed italic text-justify" style={{ color: 'var(--color-dark-gray)' }}>
         "{quote}"
       </p>
       <div>
@@ -78,7 +78,7 @@ const AboutTeamSection = () => {
             Expert Tree Trimming Team
           </h2>
           <div className="w-20 h-1 mx-auto rounded mb-8" style={{ backgroundColor: 'var(--color-primary-green)' }}></div>
-          <p className="text-lg max-w-3xl mx-auto leading-relaxed" style={{ color: 'var(--color-medium-gray)' }}>
+          <p className="text-lg max-w-3xl mx-auto leading-relaxed text-justify" style={{ color: 'var(--color-medium-gray)' }}>
             Our dedication to excellence sets us apart. With years of experience in tree care and landscaping, 
             our certified arborists use state-of-the-art equipment and follow strict safety protocols to deliver 
             outstanding results. We take pride in transforming outdoor spaces while ensuring the health and 

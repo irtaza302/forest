@@ -63,3 +63,36 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Floating Action Button Styles */
+@layer utilities {
+  /* Ensure floating buttons don't interfere with content */
+  .floating-action-button {
+    position: fixed;
+    z-index: 50;
+    transition: all 0.3s ease;
+  }
+
+  /* Responsive adjustments for floating buttons */
+  @media (max-width: 640px) {
+    .floating-action-button {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .floating-action-button {
+      width: 52px;
+      height: 52px;
+    }
+  }
+
+  /* Prevent buttons from overlapping on very small screens */
+  @media (max-width: 360px) {
+    .floating-action-button {
+      width: 48px;
+      height: 48px;
+    }
+  }
+}

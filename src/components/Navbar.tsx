@@ -26,13 +26,18 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <img
-              src="/newbg.png"
+              src="/new logo.png"
               alt="Tree Trimming Team Dubai Logo"
-              className="h-10 w-10 sm:h-14 sm:w-14 object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
+              className="h-12 w-12 sm:h-16 sm:w-16 object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
             />
-            <h1 className="text-base sm:text-xl md:text-2xl font-bold leading-tight" style={{ color: 'var(--color-primary-green)' }}>
-              Tree Trimming Team
-            </h1>
+            <div className="flex flex-col">
+              <h1 className="text-base sm:text-xl md:text-2xl font-bold leading-tight" style={{ color: 'var(--color-primary-green)' }}>
+                Dream Build
+              </h1>
+              <p className="text-xs sm:text-sm text-gray-600 leading-tight mt-0.5">
+                Tree Trimming Team Dubai Logo
+              </p>
+            </div>
           </div>
 
           {/* Desktop Menu */}

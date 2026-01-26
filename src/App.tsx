@@ -5,8 +5,8 @@ import ServicesSection from './components/ServicesSection';
 import PortfolioSection from './components/PortfolioSection';
 import AboutTeamSection from './components/AboutTeamSection';
 import Footer from './components/Footer';
-import WhatsAppButton from './components/WhatsAppButton';
-import PhoneButton from './components/PhoneButton';
+import CallButton from './components/CallButton';
+import MobileAppButton from './components/MobileAppButton';
 
 function App() {
   return (
@@ -18,8 +18,9 @@ function App() {
       <PortfolioSection />
       <AboutTeamSection />
       <Footer />
-      <WhatsAppButton />
-      <PhoneButton />
+      {/* Floating Action Buttons */}
+      <CallButton />
+      <MobileAppButton />
     </div>
   );
 }

@@ -29,7 +29,7 @@ const ServiceCard = ({ icon, title, description }: ServiceCardProps) => {
       <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--color-dark-gray)' }}>
         {title}
       </h3>
-      <p className="mb-4 leading-relaxed" style={{ color: 'var(--color-medium-gray)' }}>
+      <p className="mb-4 leading-relaxed text-justify" style={{ color: 'var(--color-medium-gray)' }}>
         {description}
       </p>
       <button 
@@ -93,7 +93,7 @@ const ServicesSection = () => {
           <h2 className="text-3xl lg:text-4xl font-bold mb-4" style={{ color: 'var(--color-dark-gray)' }}>
             Our Comprehensive Gardening Solutions
           </h2>
-          <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--color-medium-gray)' }}>
+          <p className="text-lg max-w-3xl mx-auto text-justify" style={{ color: 'var(--color-medium-gray)' }}>
             From tree care to complete landscape transformation, we provide full-service solutions for residential and commercial properties
           </p>
         </div>

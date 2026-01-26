@@ -91,7 +91,7 @@ const PortfolioSection = () => {
           <h2 className="text-3xl lg:text-4xl font-bold mb-4" style={{ color: 'var(--color-dark-gray)' }}>
             Our Work Portfolio
           </h2>
-          <p className="text-lg max-w-3xl mx-auto mb-8" style={{ color: 'var(--color-medium-gray)' }}>
+          <p className="text-lg max-w-3xl mx-auto mb-8 text-justify" style={{ color: 'var(--color-medium-gray)' }}>
             Explore our gallery of beautifully maintained landscapes and expertly trimmed trees across Dubai
           </p>
         </div>
