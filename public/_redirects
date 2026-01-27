@@ -1,0 +1,2 @@
+# Redirect www to non-www
+https://www.treetrimmingteamdubai.com/* https://treetrimmingteamdubai.com/:splat 301!

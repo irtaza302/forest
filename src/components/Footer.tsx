@@ -76,6 +76,16 @@ const Footer = () => {
               <li>Lawn Maintenance</li>
               <li>Irrigation Systems</li>
             </ul>
+pnpm            <div className="mt-6">
+              <a 
+                href="https://www.google.com/maps" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-xs text-gray-400 hover:text-(--color-light-green) transition-colors"
+              >
+                Find us on Google Maps →
+              </a>
+            </div>
           </div>
 
           {/* Contact */}

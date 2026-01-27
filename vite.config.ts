@@ -12,4 +12,5 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+  publicDir: 'public', // Ensures .htaccess and other public files are copied to dist
 })
